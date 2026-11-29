@@ -1,0 +1,28 @@
+{
+  "name": "bhasha-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/server.js",
+    "server:dev": "node --watch server/server.js",
+    "test": "node server/test-all-features.js",
+    "test:tts": "node server/test-tts-providers.js",
+    "test:history": "node server/test-history.js"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}
