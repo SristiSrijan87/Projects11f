@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { API_BASE_URL } from '../../utils/apiConfig';
 import './History.css';
 
 /**
@@ -48,8 +49,8 @@ export default function History({ onSelectHistoryItem, onBackToTranslator }) {
 
     try {
       const url = query
-        ? `http://localhost:5000/api/history?search=${encodeURIComponent(query)}&limit=50`
-        : 'http://localhost:5000/api/history?limit=50';
+        ? `${API_BASE_URL}/api/history?search=${encodeURIComponent(query)}&limit=50`
+        : `${API_BASE_URL}/api/history?limit=50`;
 
       const response = await fetch(url);
       const data = await response.json();
@@ -119,7 +120,7 @@ export default function History({ onSelectHistoryItem, onBackToTranslator }) {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/history', {
+      const response = await fetch(`${API_BASE_URL}/api/history`, {
         method: 'DELETE',
       });
       const data = await response.json();
@@ -151,7 +152,7 @@ export default function History({ onSelectHistoryItem, onBackToTranslator }) {
     e.stopPropagation();
 
     try {
-      await fetch(`http://localhost:5000/api/history/${id}`, {
+      await fetch(`${API_BASE_URL}/api/history/${id}`, {
         method: 'DELETE',
       });
     } catch (err) {
@@ -213,7 +214,7 @@ export default function History({ onSelectHistoryItem, onBackToTranslator }) {
 
     try {
       const activeProvider = localStorage.getItem('bhasha_tts_provider') || 'sarvam';
-      const response = await fetch('http://localhost:5000/api/tts', {
+      const response = await fetch(`${API_BASE_URL}/api/tts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: textToSpeak, provider: activeProvider }),

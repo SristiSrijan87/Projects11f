@@ -1,3 +1,5 @@
+import { API_BASE_URL } from '../utils/apiConfig.js';
+
 // Supported Source Languages with Speech Recognition Capability Metadata
 export const SOURCE_LANGUAGES = [
   {
@@ -706,7 +708,7 @@ export async function translateTextMock(text, sourceLangCode = 'auto') {
       ? 'Auto Detect'
       : sourceLangCode;
 
-    const backendResponse = await fetch('http://localhost:5000/api/translate', {
+    const backendResponse = await fetch(`${API_BASE_URL}/api/translate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

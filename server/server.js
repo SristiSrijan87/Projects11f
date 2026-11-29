@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import mongoose from 'mongoose';
 import { GoogleGenAI } from '@google/genai';
@@ -752,7 +753,20 @@ app.post('/api/tts', async (req, res) => {
   }
 });
 
-// 5. Global Error Handling Middleware
+// 5. Serve Frontend Production Build (when deployed or dist exists)
+const distPath = path.resolve(__dirname, '../dist');
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('*', (req, res, next) => {
+    // Only intercept client navigation routes; let /api routes proceed
+    if (req.path.startsWith('/api/')) {
+      return next();
+    }
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+}
+
+// 6. Global Error Handling Middleware
 app.use((err, req, res, next) => {
   console.error('Unhandled server error:', err);
   res.status(500).json({

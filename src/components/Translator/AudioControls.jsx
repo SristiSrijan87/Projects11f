@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { API_BASE_URL } from '../../utils/apiConfig';
 import './AudioControls.css';
 
 /**
@@ -106,7 +107,7 @@ export default function AudioControls({ textToSpeak, isDisabled }) {
     setIsGenerating(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/tts', {
+      const response = await fetch(`${API_BASE_URL}/api/tts`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
